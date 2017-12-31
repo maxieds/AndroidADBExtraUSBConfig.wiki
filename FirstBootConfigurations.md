@@ -103,4 +103,8 @@ Finally, right click on the modified Google USB driver file from our repo named 
 #> bcdedit /set testsigning on
 #> bcdedit.exe /set nointegritychecks off
 ```
-and then reboot and re-enable the driver security settings and any BIOS options you had to disable to install the modified driver. **_Connect your Android phone device to the Windows PC over USB, and behold, the device SHOULD now magically be autoconfigured for use with ADB_**
+and then reboot and re-enable the driver security settings and any BIOS options you had to disable to install the modified driver. 
+
+***
+--**_Connect your Android phone device to the Windows PC over USB, and behold, the device SHOULD now magically be autoconfigured for use with ADB_**--
+***
