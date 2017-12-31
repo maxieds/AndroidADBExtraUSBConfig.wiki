@@ -22,8 +22,5 @@
 * [Default AS Link to Find OEM Drivers](https://developer.android.com/studio/run/oem-usb.html)
 * [OEM Utilities for the DROID TURBO 2](https://droidusb.com/download-motorola-droid-turbo-2-drivers/)
 
-***
-
-**_Test Emoji Icons_**
 
 ***
