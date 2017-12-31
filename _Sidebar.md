@@ -1,14 +1,14 @@
 **_Android Links_**
-*[Android Studio](https://developer.android.com/studio/index.html)
-*[Android SDK Platform Tools](https://developer.android.com/studio/releases/platform-tools.html)
+* [Android Studio](https://developer.android.com/studio/index.html)
+* [Android SDK Platform Tools](https://developer.android.com/studio/releases/platform-tools.html)
 
 ***
 
 
 **_ADB Device Configuration_**
 
-*[QtADB Tool](https://qtadb.wordpress.com/features/)
-*[ADB-GUI](https://github.com/yapplications/ADB-GUI)
+* [QtADB Tool](https://qtadb.wordpress.com/features/)
+* [ADB-GUI](https://github.com/yapplications/ADB-GUI)
 
 ***
 
