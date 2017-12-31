@@ -1,6 +1,4 @@
-# AndroidADBExtraUSBConfig Wiki!
-
-# Getting the device configured on Debian* Linux
+# Getting the device configured on Linux
 
 ## Configuring UDEV for the device
 
@@ -47,9 +45,10 @@ $ dmesg | grep -A 3 -B 10 -E "New USB device found"
 $ ls -l /dev/bus/usb/001/* && find /dev -iname '*android*'
 ```
 
-# Exporting UDEV to Windows 10 drivers (a.k.a., the port WINE to Windows suggestion): 
+# Exporting UDEV to Windows 10 drivers 
+## Subtitle: a.k.a., the port WINE to Windows suggestion 
 
-As a variant of the the old Unix joke goes in obscure 20-year-old Slashdot references: _How do we propose that we go about fixing Windows?_ ... **Well, I propose we port WINE to Windows** ...  With this in mind and in this spirit, let's port the oh-so-wonderful Linux UDEV config for use with the Google USB driver extra package Windows. Despite my earlier opinionation on the "girly" comforts of the Mac OS X UI, I am practically not a technology snob and I do understand that many developers are for one reason or another tethered to Windows box either by choice or circumstances beyond their control -- like the application and supporting software **only** work when run from Windows. My first forays into Android application development (as it turns out in unlikely twist of circumstance and fate) started on a loaner Windows 10 Enterprise machine. Strangely though it may seem now, I did manage to get lucky enough with one (some that I can no longer remember, nor reproduce) driver install to end up with a working ADB configuration that recognized my **DROID TURBO 2** device within Android Studio. The development of my custom experimental NFC card emulation application went off with out a hitch until I installed new Atmel USB drivers for use with the wonderfully enlightening [Chameleon Mini card cloner and NFC debugger device](https://github.com/emsec/ChameleonMini/wiki), which then took over the initial USB settings and turned my ADB connection with the existing phone to dust. Enter the fruits of this project to the rescue. 
+As a variant of the the old Unix joke goes in obscure 20-year-old Slashdot references: _How do we propose that we go about fixing Windows?_ ... **Well, I propose we port WINE to Windows** ...  With this in mind and in this spirit, let's port the oh-so-wonderful Linux UDEV config for use with the Google USB driver extra package Windows. Despite my earlier opinions on the "girly" comforts of the Mac OS X UI, I am practically speaking not a technology snob and I do understand that many developers are for one reason or another tethered to Windows box either by choice or circumstances beyond their control -- like the application and supporting software **only** work when run from Windows. My first forays into Android application development (as it turns out in unlikely twist of circumstance and fate) started on a loaner Windows 10 Enterprise machine. Strangely though it may seem now, I did manage to get lucky enough with one (some that I can no longer remember, nor reproduce) driver install to end up with a working ADB configuration that recognized my **DROID TURBO 2** device within Android Studio. The development of my custom experimental NFC card emulation application went off with out a hitch until I installed new Atmel USB drivers for use with the wonderfully enlightening [Chameleon Mini card cloner and NFC debugger device](https://github.com/emsec/ChameleonMini/wiki), which then took over the initial USB settings and turned my ADB connection with the existing phone to dust. Enter the fruits of this project to the rescue. 
 
 ## The format of the new custom USB UDEV device specs for Android phones:
 The typical basic format of en entry in the (new) UDEV rules file conforms to the spec 
@@ -78,4 +77,30 @@ In C:\Program Files (x86)\Android\android-sdk\extras\google\usb_driver\*
 ```
 For demonstration purposes, we will reproduce the entry in the Google USB driver inf file corresponding to the **Google Nexus One** device, which should give us some good intuition on howto translate the UDEV settings from our rules file implemented in the previous sections to Windows 10 for our purposes:
 ```
+;Google Nexus One
+%SingleAdbInterface%        = USB_Install, USB\VID_18D1&PID_0D02
+%CompositeAdbInterface%     = USB_Install, USB\VID_18D1&PID_0D02&MI_01
+%SingleAdbInterface%        = USB_Install, USB\VID_18D1&PID_4E11
+%CompositeAdbInterface%     = USB_Install, USB\VID_18D1&PID_4E12&MI_01
+```
+This leads us to the new Motorola DROID TURBO 2 entry in the same modification of the stock Google USB driver (which thankfully now works!):
+```
+; Motorola DROID TURBO 2 device (maxieds)
+%CompositeAdbInterface%     = USB_Install, USB\VID_22b8&PID_2ea4
+%CompositeAdbInterface%     = USB_Install, USB\VID_22b8&PID_2ea5
+%CompositeAdbInterface%     = USB_Install, USB\VID_22b8&PID_2ea5&MI_01
+%CompositeAdbInterface%     = USB_Install, USB\VID_22b8&PID_2ea5&MI_02
+```
+This procedure can be emulated to get other hard-to-configure devices up and running on Windows 10 so long as a known UDEV configuration exists and can be adapted from known Linux settings. (In conclusion, porting WINE to Windows works in this instance. )
 
+The last detail in setting up the modified Windows driver for the ADB device is to actually get this new unsigned driver installed on the system. I suggest that you follow the instructions linked [here](https://www.dinolite.us/support/using-older-models-with-windows-8-10) to disable security settings on newly installed device drivers. Then execute the following commands in an Administrator shell (Search > Command Prompt [Right Click -> Run as Administrator]):
+```
+#> bcdedit /set testsigning off
+#> bcdedit.exe /set nointegritychecks on
+```
+Finally, right click on the modified Google USB driver file from our repo named `android_winusb.inf` and navigate to the "*Install*" option. This will prompt you for your Administrator password and then will proceed to install the modified driver unchecked. After you are done it's probably best to issue 
+```
+#> bcdedit /set testsigning on
+#> bcdedit.exe /set nointegritychecks off
+```
+and then reboot and re-enable the driver security settings and any BIOS options you had to disable to install the modified driver. **_Connect your Android phone device to the Windows PC over USB, and behold, the device SHOULD now magically be autoconfigured for use with ADB_**
