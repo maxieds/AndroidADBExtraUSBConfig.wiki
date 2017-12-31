@@ -1,5 +1,17 @@
 
-Now (nearly two years later) I finally found an application (see [here](https://bitbucket.org/maxieds/nfccardemulator) for the NFC BuzzCard emulator stub listed as an intentionally private repo on BitBucket) that prompted me to actually need a necessarily functional working ADB configuration for this phone. As it turns out NFC device emulation via HCE is now almost standard in recent Android SDK revisions, and is not terribly difficult to get working correctly to communicate with the ubiquitous 13*kHz range (non-HID) door readers implemented in most building interfaces in your local large semi-urban campus sprawl on the US Atlantic coast. This makes tinkering with the default-issue DESFire EV1 devices provided to you as a student as a part of registration on campus a particularly fun hobby -- if only my antique two-year-old Motorola phone could be used for development with the stock tools **Android Studio** has to offer (and there are many). NOW THE MOTOROLA DROID TURBO 2 HAS A WORKING ADB DEVICE PROFILE WITH A PREDICTABLE (NO FEELING LUCK MAYBE DRIVER INSTALLS HERE) INSTALLATION ON LINUX AND WINDOWS 10! I do not use, or readily have access to a Mac OS X box for testing and development. My feeling is that the "**real**" Android developers will be using Linux or Windows anyways -- especially as a Mac (FreeBSD though it may have once been, and still possessing a working terminal) is really just a pretty GUI wrapper for "no I'm not really using Windows" (anymore) style developers who for one reason or another never learned how to use Linux proper anyways. The UDEV configurations in this repo should transfer however, but of course have not been tested or verified on the Mac platforms. :iphone: :negative_squared_cross_mark:
+Now (nearly two years later) I finally found an application (see [here](https://bitbucket.org/maxieds/nfccardemulator) for the NFC BuzzCard emulator stub listed as an intentionally private repo on BitBucket) that prompted me to actually need a necessarily functional working ADB configuration for this phone. As it turns out NFC device emulation via HCE is now almost standard in recent Android SDK revisions, and is not terribly difficult to get working correctly to communicate with the ubiquitous 13*kHz range (non-HID) door readers implemented in most building interfaces in your local large semi-urban campus sprawl on the US Atlantic coast. This makes tinkering with the default-issue DESFire EV1 devices provided to you as a student as a part of registration on campus a particularly fun hobby -- if only my antique two-year-old Motorola phone could be used for development with the stock tools **Android Studio** has to offer (and there are many). 
+
+
+***
+
+
+NOW THE MOTOROLA DROID TURBO 2 HAS A WORKING ADB DEVICE PROFILE WITH A PREDICTABLE -- WITH NO FEELING LUCK MAYBE DRIVER INSTALLS HERE -- INSTALLATION ON LINUX AND WINDOWS 10! 
+
+As a disclaimer, I do not use, or readily have access to a Mac OS X box for testing and development. My feeling is that the "**real**" Android developers will be using Linux or Windows anyways -- especially as a Mac (FreeBSD though it may have once been, and still possessing a working terminal) is really just a pretty GUI wrapper for "no I'm not really using Windows" (anymore) style developers who for one reason or another never learned how to use Linux proper anyways. The UDEV configurations in this repo should transfer however, but of course have not been tested or verified on the Mac platforms. :iphone: :negative_squared_cross_mark:
+
+
+***
+
 
 ### Possible explanations for the apparent lack of default configurations for "deviant" phones 
 
